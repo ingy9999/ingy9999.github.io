@@ -1,5 +1,6 @@
 """Generates the Outfit Color Matcher page in each language.
 Run: python3 _src/gen_color_matcher.py  (from the repo root)"""
+from html import escape as html_escape
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STYLE = open(os.path.join(ROOT, "_src/color_matcher_style.html")).read()
@@ -321,6 +322,14 @@ def build(code):
 <link rel="canonical" href="{BASE}/{t["path"]}">
 {alts}
 <meta name="description" content="{t["desc"]}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{html_escape(t["title"])}">
+<meta property="og:description" content="{t["desc"]}">
+<meta property="og:url" content="{BASE}/{t["path"]}">
+<meta property="og:image" content="{BASE}/images/og-color-matcher.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {STYLE}
 </head>
 <body>
