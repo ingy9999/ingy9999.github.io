@@ -1,4 +1,5 @@
 """Generates the English guide pages. Run from repo root: python3 _src/gen_guides.py"""
+from html import escape as html_escape
 import os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 idx=open(os.path.join(ROOT,"index.html")).read()
@@ -20,6 +21,14 @@ def page(fn,title,metatitle,desc,eyebrow,intro,body):
 <title>{metatitle}</title>
 <link rel="canonical" href="{BASE}/{fn}">
 <meta name="description" content="{desc}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{html_escape(metatitle)}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{BASE}/{fn}">
+<meta property="og:image" content="{BASE}/images/og-size-tools.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 {STYLE}
 </head>
 <body>
