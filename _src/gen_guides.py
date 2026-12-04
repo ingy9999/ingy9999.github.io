@@ -1,6 +1,6 @@
 """Generates the English guide pages. Run from repo root: python3 _src/gen_guides.py"""
 from html import escape as html_escape
-import os, re
+import os, re, json
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 idx=open(os.path.join(ROOT,"index.html")).read()
 STYLE=re.search(r"<style>.*?</style>",idx,re.S).group(0)
@@ -13,8 +13,19 @@ GUIDES=[
  ("japanese-free-size-meaning.html","What size F (free size) means on Japanese clothes"),
  ("japanese-numbered-sizes.html","Japanese sizes 0, 1, 2, 3, 4 explained"),
 ]
+
+CRUMB_CSS='<style>nav.crumbs{display:block;max-width:none;padding:0;font-size:13px;color:var(--muted);margin:0 0 10px}nav.crumbs a{font-size:13px;border:0;background:none;padding:0;border-radius:0;color:var(--muted);text-decoration:underline}nav.crumbs a:hover{color:var(--accent)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px}.crumbs li+li:before{content:"›";margin-right:4px}.crumbs a{color:var(--muted)}</style>'
+def crumbs(fn):
+    label=dict(GUIDES)[fn]
+    d={"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+      {"@type":"ListItem","position":1,"name":"Home","item":BASE+"/"},
+      {"@type":"ListItem","position":2,"name":"Size guides","item":BASE+"/#guides"},
+      {"@type":"ListItem","position":3,"name":label,"item":BASE+"/"+fn}]}
+    nav=f'<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li><a href="./#guides">Size guides</a></li><li aria-current="page">{label}</li></ol></nav>'
+    return nav, '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
 def page(fn,title,metatitle,desc,eyebrow,intro,body):
     others="".join(f'<li><a href="{f}">{t}</a></li>' for f,t in GUIDES if f!=fn)
+    cnav,cld=crumbs(fn)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,9 +43,12 @@ def page(fn,title,metatitle,desc,eyebrow,intro,body):
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 {STYLE}
+{CRUMB_CSS}
+{cld}
 </head>
 <body>
 <header>
+  {cnav}
   <div class="eyebrow">{eyebrow}</div>
   <h1>{title}</h1>
   <p>{intro}</p>
