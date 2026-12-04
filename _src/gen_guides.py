@@ -10,6 +10,8 @@ GUIDES=[
  ("japanese-clothing-sizes.html","Japanese clothing sizes vs US sizes"),
  ("japanese-shoe-size-chart.html","Japanese shoe size chart"),
  ("how-to-measure-for-japanese-sizes.html","How to measure for Japanese sizes"),
+ ("japanese-free-size-meaning.html","What size F (free size) means on Japanese clothes"),
+ ("japanese-numbered-sizes.html","Japanese sizes 0, 1, 2, 3, 4 explained"),
 ]
 def page(fn,title,metatitle,desc,eyebrow,intro,body):
     others="".join(f'<li><a href="{f}">{t}</a></li>' for f,t in GUIDES if f!=fn)
@@ -108,7 +110,7 @@ pages["japanese-clothing-sizes.html"]=page("japanese-clothing-sizes.html","Japan
   <h2>What this means when you shop</h2>
   <ul class="tips">
     <li><strong>Don't just order your usual letter size.</strong> A Japanese M is often closer to a US S.</li>
-    <li><strong>Watch for numbered sizes.</strong> Some Japanese brands use 0, 1, 2 or 1, 2, 3 instead of letters. These do not follow a common standard, so always check the chart.</li>
+    <li><strong>Watch for numbered sizes.</strong> Some Japanese brands use 0, 1, 2 or 1, 2, 3 instead of letters. These do not follow a common standard, so always check the chart. See <a href="japanese-numbered-sizes.html">Japanese sizes 0, 1, 2, 3, 4 explained</a>.</li>
     <li><strong>UK and EU stores</strong> mostly use similar letter sizes to the US, but numeric EU sizes vary by brand.</li>
     <li><strong>Fit matters more than the label.</strong> An oversized fit can run several sizes larger than the chart suggests.</li>
   </ul>
@@ -180,6 +182,77 @@ pages["how-to-measure-for-japanese-sizes.html"]=page("how-to-measure-for-japanes
   <p>Write your numbers down in centimeters, then compare them with the size chart on the product page. Pick the size whose numbers are closest to yours, especially body width for tops and waist and inseam for pants.</p>
   <p>Remember that flat measurements are half the circumference. Measure your own clothes flat too, so you are comparing like with like.</p>
   <p class="note">Need to switch between cm and inches? Use the <a href="./#cm-inch">cm ⇄ inch converter</a> or the <a href="./#translator">size chart translator</a>.</p>
+</section>''')
+
+
+# 5. Free size
+pages["japanese-free-size-meaning.html"]=page("japanese-free-size-meaning.html","What does size F (free size) mean on Japanese clothes?",
+ "What Does Size F (Free Size) Mean on Japanese Clothes?",
+ "Size F means free size (フリーサイズ): the item comes in one size only. It does not mean it fits everyone. Here is how to tell if a Japanese free-size item will fit you.",
+ "Size guide","<strong>Short answer:</strong> F means <em>free size</em> (フリーサイズ). The item is made in one size only. It does not mean one size fits all, and there is no standard for how big a free-size item is.",
+ '''<section>
+  <h2>F, FREE, ONE SIZE: all the same thing</h2>
+  <p>On Japanese product pages you may see any of these. They all mean the item comes in a single size:</p>
+  <div class="scroll"><table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
+  <tr><td><strong>F</strong> / <strong>FREE</strong></td><td>Free size</td></tr>
+  <tr><td><span class="jp">フリーサイズ</span> / <span class="jp">フリー</span></td><td>Free size, written in Japanese</td></tr>
+  <tr><td><strong>ONE SIZE</strong> / <strong>OS</strong></td><td>Same idea, used by some brands</td></tr>
+  </tbody></table></div>
+</section>
+<section>
+  <h2>Why "free" does not mean it will fit you</h2>
+  <p>Japanese Industrial Standards (JIS) set the body measurements behind S, M and L, but they do not define what a free-size item should measure. <a href="https://www.jstage.jst.go.jp/article/senshoshi/53/11/53_942/_article/-char/en" rel="nofollow">A Japanese study of one-size clothing</a> points out exactly this: the actual sizes are unclear.</p>
+  <p>In practice, each brand decides. One brand's free-size sweater can be a roomy oversized fit, while another's is close to a Japanese M. The label alone tells you nothing about the fit.</p>
+</section>
+<section>
+  <h2>How to check a free-size item before you buy</h2>
+  <ul class="tips">
+    <li><strong>Read the measurements, not the label.</strong> Japanese stores usually list the garment's measurements even for free-size items. Look for 身幅 (body width) and 着丈 (length).</li>
+    <li><strong>Double the body width.</strong> 身幅 is measured flat, across the front only. A 身幅 of 60 cm means about 120 cm (47.2 in) all the way around.</li>
+    <li><strong>Compare with a garment you own.</strong> Lay a top that fits you well on a table and measure it the same way. If the numbers are close, the free-size item will fit about the same. See <a href="how-to-measure-for-japanese-sizes.html">how to measure for Japanese sizes</a>.</li>
+    <li><strong>Check the model's height.</strong> Many Japanese stores show the model's height (モデル身長) next to the photos. It helps you judge the length on your own body.</li>
+    <li><strong>Look for stretch.</strong> Some stores list 伸縮性 (stretch) as なし (none), ややあり (slight) or あり (yes). A free-size item with stretch is more forgiving.</li>
+  </ul>
+  <p class="note">Paste the measurements into the <a href="./#translator">size chart translator</a> to see them in inches, already doubled where needed.</p>
+</section>
+<section>
+  <h2>Numbers instead of F?</h2>
+  <p>Some brands use numbers like 1, 2 and 3 instead of letters. Those are a different puzzle: see <a href="japanese-numbered-sizes.html">Japanese sizes 0, 1, 2, 3, 4 explained</a>.</p>
+</section>''')
+
+# 6. Numbered sizes
+pages["japanese-numbered-sizes.html"]=page("japanese-numbered-sizes.html","Japanese sizes 0, 1, 2, 3, 4: what do the numbers mean?",
+ "Japanese Sizes 0, 1, 2, 3, 4: What Do the Numbers Mean?",
+ "Many Japanese brands use sizes 0, 1, 2, 3 or 4 instead of S, M and L. There is no shared standard. Here is a rough guide and how to pick the right number.",
+ "Size guide","<strong>Short answer:</strong> many Japanese brands, especially designer and smaller labels, use numbers instead of S, M and L. There is no shared standard, so the same number can mean a different fit at each brand. As a rough guide, 1 is often S, 2 is often M and 3 is often L.",
+ '''<section>
+  <h2>A rough guide (not a rule)</h2>
+  <div class="scroll"><table><thead><tr><th>Number</th><th>Often close to</th></tr></thead><tbody>
+  <tr><td><strong>0</strong></td><td>XS</td></tr>
+  <tr><td><strong>1</strong></td><td>S</td></tr>
+  <tr><td><strong>2</strong></td><td>M</td></tr>
+  <tr><td><strong>3</strong></td><td>L</td></tr>
+  <tr><td><strong>4</strong></td><td>XL</td></tr>
+  </tbody></table></div>
+  <p class="note">These are Japanese letter sizes, which usually run about one size smaller than US sizes. A Japanese 2 (M) is often closer to a US S. For example, <a href="https://gl.help.jp.mercari.com/en/guide/articles/gl_0014" rel="nofollow">Mercari's size chart</a> for overseas buyers lists 1 (S), 2 (M) and 3 (L) for men.</p>
+</section>
+<section>
+  <h2>Why the numbers are not reliable on their own</h2>
+  <ul class="tips">
+    <li><strong>Each brand sets its own scale.</strong> One brand makes sizes 1 to 3, another 0 to 5. If a brand only makes three sizes, its 1 is simply its smallest, whatever that measures.</li>
+    <li><strong>The cut changes the fit.</strong> An oversized coat in size 1 can be bigger than a slim shirt in size 3 from the same brand.</li>
+    <li><strong>Other number systems look similar.</strong> Odd numbers like 7, 9 and 11 are a separate system for women's clothing (号), where 9 is the standard medium. Numbers like 44, 46 and 48 are European-style sizes. Neither means the same as 1, 2, 3.</li>
+  </ul>
+</section>
+<section>
+  <h2>How to choose the right number</h2>
+  <ul class="tips">
+    <li><strong>Find the size chart on the product page.</strong> Japanese stores list the garment's measurements for every size, usually in centimeters.</li>
+    <li><strong>Compare 身幅 (body width) and 着丈 (length)</strong> with a top you own and like the fit of. Remember that 身幅 is measured flat, so double it for the full chest.</li>
+    <li><strong>Check the size the model is wearing.</strong> Many stores show the model's height and the size worn (着用サイズ). If the model is around your height, that size is a useful reference.</li>
+    <li><strong>Between two numbers?</strong> Check the length (着丈) first. A little extra width is often easier to wear than a top that is too short.</li>
+  </ul>
+  <p class="note">Turn the chart into inches with the <a href="./#translator">size chart translator</a>. Only one size available, marked F? See <a href="japanese-free-size-meaning.html">what size F means</a>.</p>
 </section>''')
 
 for fn,html in pages.items():
