@@ -157,6 +157,12 @@ def update_sitemap(paths, today):
         else:
             s = s.replace("</urlset>", f"  <url><loc>{loc}</loc><lastmod>{today}</lastmod></url>\n</urlset>")
     open(sm, "w").write(s)
+    # Keep the plain-text sitemap (sitemap.txt, listed in robots.txt) in sync too.
+    st = os.path.join(ROOT, "sitemap.txt")
+    if os.path.exists(st):
+        lines = open(st).read().splitlines()
+        lines += [f"{BASE}/{p}" for p in paths if f"{BASE}/{p}" not in lines]
+        open(st, "w").write("\n".join(lines) + "\n")
 
 if __name__ == "__main__":
     weeks = sorted((os.path.basename(p)[:-5] for p in glob.glob(os.path.join(ROOT, "_src/trends/*.json"))), reverse=True)
